@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Sora:wght@300;400;500;600&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --bg: #090b14;
+  --bg-alt: #04060d;
+  --bg-glass: #0e1220;
+  --text: #e8f0ff;
+  --text-muted: #a9b4cc;
+  --neon-purple: #a45bff;
+  --neon-cyan: #32d8ff;
+  --neon-purple-glow: color-mix(in srgb, #a45bff 45%, transparent);
+  --neon-cyan-glow: color-mix(in srgb, #32d8ff 35%, transparent);
+  --surface-border: color-mix(in srgb, var(--text) 10%, transparent);
+  --surface-bg: color-mix(in srgb, var(--bg-glass) 78%, transparent);
+  --surface-shadow: 0 18px 30px color-mix(in srgb, var(--bg-alt) 65%, transparent);
+  --surface-inset: inset 0 1px 0 color-mix(in srgb, white 10%, transparent);
+  --control-border: color-mix(in srgb, var(--text) 18%, transparent);
+  --control-bg: color-mix(in srgb, var(--bg-glass) 70%, transparent);
+}
+
+[data-theme='light'] {
+  --bg: #f2f7ff;
+  --bg-alt: #dfeeff;
+  --bg-glass: #ffffff;
+  --text: #0a1732;
+  --text-muted: #2f4568;
+  --neon-purple: #6f4cff;
+  --neon-cyan: #0ea6c6;
+  --neon-purple-glow: color-mix(in srgb, #6f4cff 26%, transparent);
+  --neon-cyan-glow: color-mix(in srgb, #0ea6c6 24%, transparent);
+  --surface-border: color-mix(in srgb, #8fb2ea 42%, transparent);
+  --surface-bg: color-mix(in srgb, #ffffff 90%, #eef5ff 10%);
+  --surface-shadow: 0 16px 34px color-mix(in srgb, #b6cdf0 55%, transparent);
+  --surface-inset: inset 0 1px 0 color-mix(in srgb, #ffffff 94%, transparent);
+  --control-border: color-mix(in srgb, #7ea3dd 48%, transparent);
+  --control-bg: color-mix(in srgb, #ffffff 92%, #e8f1ff 8%);
+}
+
+[data-theme='light'] .text-white,
+[data-theme='light'] .text-white\/90,
+[data-theme='light'] .text-white\/80 {
+  color: #0a1732 !important;
+}
+
+[data-theme='light'] .border-white\/10 {
+  border-color: color-mix(in srgb, #6f8fc2 34%, transparent) !important;
+}
+
+[data-theme='light'] .bg-white\/5 {
+  background-color: color-mix(in srgb, #6f8fc2 12%, transparent) !important;
+}
+
+[data-theme='light'] .bg-black\/20 {
+  background-color: color-mix(in srgb, #ffffff 82%, #e7efff 18%) !important;
+}
+
+[data-theme='light'] .from-black\/40 {
+  --tw-gradient-from: color-mix(in srgb, #dae8ff 78%, #ffffff 22%) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: color-mix(in srgb, #dae8ff 0%, transparent) var(--tw-gradient-to-position) !important;
+}
+
+[data-theme='light'] .to-cyan-900\/20 {
+  --tw-gradient-to: color-mix(in srgb, #b8e6f3 46%, transparent) var(--tw-gradient-to-position) !important;
+}
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Sora', 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+@utility glass-card {
+  border: 1px solid var(--surface-border);
+  background: var(--surface-bg);
+  backdrop-filter: blur(14px);
+  border-radius: 1rem;
+  box-shadow: var(--surface-shadow), var(--surface-inset);
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.75rem;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #020617;
+  background: linear-gradient(120deg, var(--neon-cyan), var(--neon-purple));
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.75rem;
+  border: 1px solid var(--control-border);
+  padding: 0.7rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  background: color-mix(in srgb, var(--control-bg) 88%, transparent);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+@utility input-control {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  padding: 0.75rem 1rem;
+  color: var(--text);
+  outline: none;
+}
+
+.btn-primary:hover,
+.btn-outline:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 24px var(--neon-cyan-glow);
+}
+
+.btn-outline:hover,
+.input-control:focus {
+  border-color: var(--neon-cyan);
+}
+
+.font-heading {
+  font-family: 'Orbitron', 'Sora', sans-serif;
+}
